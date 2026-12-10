@@ -42,8 +42,7 @@ if (!app.Environment.IsDevelopment())
 {
     var dbContextFactory = app.Services.GetRequiredService<IDbContextFactory<AppDbContext>>();
     await using var dbContext = await dbContextFactory.CreateDbContextAsync();
-    app.Logger.LogInformation("Checking and applying pending database migrations.");
-    await dbContext.Database.MigrateAsync();
+    await dbContext.TryMigrateAsync(app.Logger);
 }
 
 app.MapHealthChecks(HealthCheckConsts.EndpointPath, new HealthCheckOptions
