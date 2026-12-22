@@ -55,29 +55,27 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseAuthentication();
-app.Use(async (context, next) =>
+app.MapWhen(context => context.Request.Path.StartsWithSegments("/swagger"), swaggerApp =>
 {
-    if (!context.Request.Path.StartsWithSegments("/swagger"))
+    swaggerApp.Use(async (context, next) =>
     {
+        var authentication = await context.AuthenticateAsync(AuthExtensions.BasicAuthenticationScheme);
+        if (!authentication.Succeeded || authentication.Principal is null)
+        {
+            await context.ChallengeAsync(AuthExtensions.BasicAuthenticationScheme);
+            return;
+        }
+
+        context.User = authentication.Principal;
         await next();
-        return;
-    }
+    });
 
-    var authentication = await context.AuthenticateAsync(AuthExtensions.BasicAuthenticationScheme);
-    if (!authentication.Succeeded || authentication.Principal is null)
+    swaggerApp.UseSwagger();
+    swaggerApp.UseSwaggerUI(options =>
     {
-        await context.ChallengeAsync(AuthExtensions.BasicAuthenticationScheme);
-        return;
-    }
-
-    context.User = authentication.Principal;
-    await next();
-});
-app.UseSwagger();
-app.UseSwaggerUI(options =>
-{
-    options.DocumentTitle = "TowerFight API Documentation";
-    options.EnableDeepLinking();
+        options.DocumentTitle = "TowerFight API Documentation";
+        options.EnableDeepLinking();
+    });
 });
 
 app.UseCors();
