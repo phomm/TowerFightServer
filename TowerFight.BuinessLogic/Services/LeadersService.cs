@@ -72,7 +72,7 @@ namespace TowerFight.BusinessLogic.Services
                 if (existingLeader.Score >= candidate.Score)
                 {
                     _logger.LogInformation("No changes to leaderboard for {Name} at difficulty {Difficulty}.", candidate.Name, candidate.Difficulty);
-                    return new OperationOkNoChanges("The operation is succesful, but no changes to Leaders board");
+                    return new OperationOkNoChanges(candidate.Name + " already has the higher score for this difficulty. You can use another name.");
                 }
 
                 await using var context = await _dbContextFactory.CreateDbContextAsync(cancellationToken);

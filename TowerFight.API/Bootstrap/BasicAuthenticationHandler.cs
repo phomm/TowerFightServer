@@ -58,6 +58,7 @@ public class BasicAuthenticationHandler(IConfiguration config, IOptionsMonitor<A
     protected override Task HandleChallengeAsync(AuthenticationProperties properties)
     {
         Response.Headers.WWWAuthenticate = "Basic realm=\"TowerFight API\"";
-        return base.HandleChallengeAsync(properties);
+        Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
     }
 }
