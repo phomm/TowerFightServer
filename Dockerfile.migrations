@@ -14,7 +14,7 @@ WORKDIR "/src/TowerFight.API"
 
 RUN dotnet tool install --global dotnet-ef
 RUN export PATH="$PATH:/root/.dotnet/tools" && \
-  dotnet ef migrations add All && \
+  dotnet ef migrations add New && \
   dotnet ef migrations bundle --self-contained
 
 FROM base AS final

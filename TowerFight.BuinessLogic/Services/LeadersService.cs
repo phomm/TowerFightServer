@@ -80,6 +80,7 @@ namespace TowerFight.BusinessLogic.Services
                     .Where(x => x.Id == existingLeader.Id)
                     .ExecuteUpdateAsync(c => c
                         .SetProperty(x => x.Score, candidate.Score)
+                        .SetProperty(x => x.Bonus, candidate.Bonus)
                         .SetProperty(x => x.TimeStamp, DateTimeOffset.UtcNow), cancellationToken);
                 await context.SaveChangesAsync(cancellationToken);
                 _logger.LogInformation("Updated existing leader {Name} at difficulty {Difficulty}.", candidate.Name, candidate.Difficulty);
@@ -91,7 +92,8 @@ namespace TowerFight.BusinessLogic.Services
                     Difficulty = candidate.Difficulty,
                     Score = candidate.Score,
                     Name = candidate.Name,
-                    Guid = newGuid
+                    Guid = newGuid,
+                    Bonus = candidate.Bonus
                 };
 
                 await using var context = await _dbContextFactory.CreateDbContextAsync(cancellationToken);
@@ -148,7 +150,8 @@ namespace TowerFight.BusinessLogic.Services
                     Difficulty = candidate.Difficulty,
                     Name = candidate.Name,
                     Guid = newGuid,
-                    Score = candidate.Score
+                    Score = candidate.Score,
+                    Bonus = candidate.Bonus
                 };
         }
 

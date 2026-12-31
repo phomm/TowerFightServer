@@ -49,7 +49,8 @@ public class LeadersController(
         {
             Difficulty = request.Difficulty!.Value,
             Score = request.Score!.Value,
-            Name = request.Name!
+            Name = request.Name!,
+            Bonus = request.Bonus
         };
 
         var result = await _LeadersService.InsertHighscoreAsync(

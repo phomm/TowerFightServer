@@ -49,7 +49,8 @@ namespace TowerFight.BusinessLogic.Services
                     Difficulty = x.Difficulty,
                     Score = x.Score,
                     Name = x.Name,
-                    Guid = x.Guid
+                    Guid = x.Guid,
+                    Bonus = x.Bonus
                 });
 
             await context.Leaders.AddRangeAsync(leaders, cancellationToken);

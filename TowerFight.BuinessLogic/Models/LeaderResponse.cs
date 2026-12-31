@@ -6,4 +6,5 @@ public record LeaderResponse
     public byte Difficulty { get; init;}
     public int Score { get; init; }
     public string Name { get; init; }
+    public string? Bonus { get; init; }
 }

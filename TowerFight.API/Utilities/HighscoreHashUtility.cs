@@ -42,6 +42,11 @@ public class HighscoreHashUtility
             parts.Add($"{nameof(request.Guid)}={request.Guid}");
         }
 
+        if (request.Bonus is not null)
+        {
+            parts.Add($"{nameof(request.Bonus)}={request.Bonus}");
+        }
+
         parts.Sort();
         var payload = string.Join(":", parts);
         var payloadBytes = Encoding.UTF8.GetBytes(payload);
