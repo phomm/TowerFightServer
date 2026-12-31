@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Intact Application</title>
+    <link rel="stylesheet" href="design-files/styles.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Create Account</h1>
+            <p>Join Intact Application today</p>
+        </div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required minlength="6">
+            </div>
+            
+            <button type="submit" class="register-btn" id="registerBtn">Create Account</button>
+        </form>
+        
+        <div id="message" class="message" style="display: none;"></div>
+        
+        <div id="resendContainer" class="resend-container" style="display: none;">
+            <button type="button" class="resend-btn" id="resendBtn">Resend confirmation email</button>
+        </div>
+        
+        <div class="login-link">
+            Already have an account? <a href="/">Sign In</a>
+        </div>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const messageDiv = document.getElementById('message');
+        const resendContainer = document.getElementById('resendContainer');
+        const resendBtn = document.getElementById('resendBtn');
+        
+        let registeredEmail = '';
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            registerBtn.disabled = true;
+            registerBtn.textContent = 'Creating Account...';
+            
+            try {
+                const response = await fetch('/api/auth/register-with-confirmation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    registeredEmail = email;
+                    showMessage(result.message, 'success');
+                    registerForm.style.display = 'none';
+                    resendContainer.style.display = 'block';
+                } else {
+                    showMessage(result.errors ? result.errors.join(', ') : 'Registration failed', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                registerBtn.disabled = false;
+                registerBtn.textContent = 'Create Account';
+            }
+        });
+
+        resendBtn.addEventListener('click', async () => {
+            if (!registeredEmail) return;
+            
+            resendBtn.disabled = true;
+            resendBtn.textContent = 'Sending...';
+            
+            try {
+                const response = await fetch('/api/resendEmailConfirmation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: registeredEmail })
+                });
+                
+                const result = await response.json();
+                showMessage(result.message, response.ok ? 'success' : 'error');
+            } catch (error) {
+                showMessage('Failed to resend email. Please try again.', 'error');
+            } finally {
+                resendBtn.disabled = false;
+                resendBtn.textContent = 'Resend confirmation email';
+            }
+        });
+
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            // Auto-hide error messages after 5 seconds
+            if (type === 'error') {
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -21,7 +21,7 @@ builder.Services
     .AddHealth(builder.Configuration)
     .AddHttpContextAccessor()
     .CustomizeAuthorization()
-    .AddControllers()
+    .AddControllersWithViews()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
@@ -54,6 +54,7 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseAuthentication();
 app.MapWhen(context => context.Request.Path.StartsWithSegments("/swagger"), swaggerApp =>
 {
