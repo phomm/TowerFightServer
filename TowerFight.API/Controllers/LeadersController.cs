@@ -17,7 +17,7 @@ public class LeadersController(
     ILogger<LeadersController> _logger) : ControllerBase
 {
     [HttpGet("", Name = "GetLeaders")]
-    [ProducesResponseType(typeof(IEnumerable<Leader>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IEnumerable<LeaderResponse>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetLeadersAsync(CancellationToken cancellationToken)
     {
         _logger.LogInformation("GetLeadersAsync called");

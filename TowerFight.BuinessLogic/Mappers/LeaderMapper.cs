@@ -19,6 +19,6 @@ public partial class LeaderMapper
     public static IReadOnlyList<LeaderResponse> MapList(IEnumerable<Leader> input)
     {
         var mapper = new LeaderMapper();
-        return [.. input.Select(mapper.Map).Select((l, i) => l with { Number = i + 1 })];
+        return [.. input.Select(mapper.Map).Select((l, i) => l with { Number = i + 1, Bonus = l.Bonus ?? "" })];
     }
 }
