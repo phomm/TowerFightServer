@@ -17,7 +17,7 @@ public sealed class BanzaiLogService(
     IDbContextFactory<AppDbContext> dbContextFactory,
     ILogger<BanzaiLogService> logger) : IBanzaiLogService
 {
-    private static readonly Regex NumberPattern = new(@"\d+(?:[.,]\d+)*", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex NumberPattern = new(@"[\d?*+\-]+(?:[.,][\d?*+\-]+)*", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     public async Task InsertAsync(Guid guid, string entry, CancellationToken cancellationToken)
     {
@@ -45,13 +45,13 @@ public sealed class BanzaiLogService(
             .ThenBy(x => x.Id)
             .ToListAsync(cancellationToken);
 
-        return entries
+        return [.. entries
             .GroupBy(x => x.Guid)
             .OrderByDescending(group => group.Max(x => x.TimeStamp))
             .Select(group => new BanzaiRun
             {
                 Guid = group.Key,
-                Events = group
+                Events = [.. group
                     .GroupBy(x => NormalizeEntry(x.Entry))
                     .Select(eventGroup => new BanzaiEvent
                     {
@@ -59,10 +59,8 @@ public sealed class BanzaiLogService(
                         Count = eventGroup.Count()
                     })
                     .OrderByDescending(x => x.Count)
-                    .ThenBy(x => x.Entry)
-                    .ToList()
-            })
-            .ToList();
+                    .ThenBy(x => x.Entry)]
+            })];
     }
 
     private static string NormalizeEntry(string entry) => NumberPattern.Replace(entry.Trim(), "{number}");
