@@ -18,25 +18,25 @@ services:
       pgdb:
         condition: service_healthy
         restart: true
-      #migrations:
-      #  condition: service_completed_successfully
+      migrations:
+        condition: service_completed_successfully
     entrypoint: >
       dotnet TowerFight.API.dll
     
-  #migrations:
-  #  container_name: tower_server_db_migrations
-  #  restart: no
-  #  build:
-  #    args:
-  #      BUILDPLATFORM: linux/amd64
-  #      TARGETARCH: x64
-  #    context: .
-  #    dockerfile: Dockerfile.migrations
-  #  environment:
-  #    - DBSETTINGS__PGCONNECTIONSTRING=Host=pgdb;Database=TowerFightdb;Username=postgres;Password=IC@ntBel!eve1tsN0tAS3cur3P4ssw0rd!;GSS Encryption Mode=Disable;
-  #  depends_on:
-  #    pgdb:
-  #      condition: service_healthy
+  migrations:
+    container_name: tower_server_db_migrations
+    restart: no
+    build:
+      args:
+        BUILDPLATFORM: linux/amd64
+        TARGETARCH: x64
+      context: .
+      dockerfile: Dockerfile.migrations
+    environment:
+      - DBSETTINGS__PGCONNECTIONSTRING=Host=pgdb;Database=TowerFightdb;Username=postgres;Password=IC@ntBel!eve1tsN0tAS3cur3P4ssw0rd!;GSS Encryption Mode=Disable;
+    depends_on:
+      pgdb:
+        condition: service_healthy
   
   pgdb:
     image: postgres:18.3-alpine
