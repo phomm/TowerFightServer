@@ -1,0 +1,19 @@
+body {
+    font: 14px system-ui, sans-serif;
+    margin: 24px;
+    color: #eee;
+    background: #080808;
+}
+
+h1 { margin-bottom: 4px; }
+.hint { color: #aaa; margin-top: 0; }
+#chart { width: 100%; min-height: 360px; overflow-x: auto; }
+svg { display: block; min-width: 760px; width: 100%; }
+#legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0; }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; color: #ccc; }
+.legend-swatch { width: 16px; height: 6px; display: inline-block; }
+.axis { stroke: #555; stroke-width: 1; }
+.grid { stroke: #222; stroke-width: 1; }
+text { fill: #bbb; font-size: 12px; }
+.run { cursor: pointer; }
+#error { padding: 12px; margin: 12px 0; color: #ffd5d5; background: #351313; border: 1px solid #8b3333; }

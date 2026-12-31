@@ -1,0 +1,20 @@
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Banzai run event diagram</title>
+    <link rel="stylesheet" href="/css/banzai-log-diagram.css" />
+</head>
+<body>
+    <h1>Banzai run event diagram</h1>
+    <p class="hint">Each horizontal stacked line is a run. X is cumulative event occurrences. Runs are ordered by total occurrences, with larger totals higher. Colored chunks represent normalized event types, and chunk length is that type's count. Hover a chunk for details.</p>
+    <div id="error" role="alert" hidden></div>
+    <div id="legend" aria-label="Event type legend"></div>
+    <div id="chart"></div>
+    <script src="/js/banzai-log-diagram.js" defer></script>
+</body>
+</html>
