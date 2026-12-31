@@ -240,6 +240,31 @@ body {
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+.youtube-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 12px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #ff0000;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.youtube-link:hover {
+    background: #cc0000;
+    transform: translateY(-2px);
+}
+
+.youtube-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
 .discord-link:hover {
     background: #4752c4;
     transform: translateY(-2px);
@@ -285,6 +310,46 @@ body {
 
 .game-embed-container iframe {
     max-width: 100%;
+}
+
+.game-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.game-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.game-link:hover {
+    filter: brightness(0.88);
+    transform: translateY(-2px);
+}
+
+.game-link-itch {
+    background: #fa5c5c;
+}
+
+.game-link-github {
+    background: #24292f;
+}
+
+.game-link-icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
 }
 
 .game-page-back {
