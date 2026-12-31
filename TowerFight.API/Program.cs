@@ -54,6 +54,7 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseAuthentication();
 app.MapWhen(context => context.Request.Path.StartsWithSegments("/swagger"), swaggerApp =>
