@@ -17,7 +17,7 @@ namespace TowerFight.BusinessLogic.Services
 
     public class LeadersService(IDbContextFactory<AppDbContext> _dbContextFactory, IRedisCache _redisCache, ILogger<LeadersService> _logger) : ILeadersService
     {
-        private const int MaxLeadersCount = 10;
+        private const int MaxLeadersCount = 9;
         private const int AnyDifficulty = -1;
         private const string cacheSet = nameof(Leader);
         private const string key = nameof(Leader);        

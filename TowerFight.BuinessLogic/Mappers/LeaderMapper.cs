@@ -14,7 +14,7 @@ public partial class LeaderMapper
 
     [UserMapping]
     private static string MapDate(DateTimeOffset timestamp) =>
-        timestamp.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        timestamp.ToString("yyyy.MM.dd", CultureInfo.InvariantCulture);
 
     public static IReadOnlyList<Leader> MapDaos(IReadOnlyList<LeaderDao> input)
     {
