@@ -1,14 +1,20 @@
 ﻿using TowerFight.BusinessLogic.Data.Models;
 using TowerFight.BusinessLogic.Models;
 using Riok.Mapperly.Abstractions;
+using System.Globalization;
 
 namespace TowerFight.BusinessLogic.Mappers;
 
 [Mapper]
 public partial class LeaderMapper
 {
+    [MapProperty(nameof(LeaderDao.TimeStamp), nameof(Leader.Date))]
     public partial Leader Map(LeaderDao dao);
     public partial LeaderResponse Map(Leader dao);
+
+    [UserMapping]
+    private static string MapDate(DateTimeOffset timestamp) =>
+        timestamp.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
     public static IReadOnlyList<Leader> MapDaos(IReadOnlyList<LeaderDao> input)
     {

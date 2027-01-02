@@ -8,4 +8,5 @@ public record Leader
     public string Name { get; init; }
     public Guid Guid { get; init; }
     public string? Bonus { get; init; }
+    public string? Date { get; init; }
 }

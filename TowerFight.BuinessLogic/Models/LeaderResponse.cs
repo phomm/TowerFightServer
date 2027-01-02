@@ -7,4 +7,5 @@ public record LeaderResponse
     public int Score { get; init; }
     public string Name { get; init; }
     public string? Bonus { get; init; }
+    public string? Date { get; init; }
 }

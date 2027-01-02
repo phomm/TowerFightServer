@@ -15,6 +15,5 @@ public record LeaderDao
     [StringLength(16)]
     public string? Bonus { get; init; }
     public Guid Guid { get; init; }
-    [MapperIgnore]
     public DateTimeOffset TimeStamp { get; init; } = DateTimeOffset.UtcNow;
 }
